@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Add Admin</h5>
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.username.label(class_='form-label') }}
+                        {{ form.username(class_='form-control') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.password.label(class_='form-label') }}
+                        {{ form.password(class_='form-control') }}
+                    </div>
+                    {{ form.submit(class_='btn btn-orange') }}
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Admin Accounts</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for admin in admins %}
+                            <tr>
+                                <td>{{ admin.username }}</td>
+                                <td>{% if admin.is_main_admin %}Main Admin{% else %}Admin{% endif %}</td>
+                                <td>
+                                    {% if not admin.is_main_admin %}
+                                    <form method="post" action="{{ url_for('bp.admin_delete_admin', user_id=admin.id) }}">
+                                        {{ form.hidden_tag() }}
+                                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Delete</button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-muted">Protected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-muted">No admin accounts found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

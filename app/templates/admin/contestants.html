@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Add Contestant</h5>
+                <form method="post" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.name.label(class_='form-label') }}
+                        {{ form.name(class_='form-control') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.number.label(class_='form-label') }}
+                        {{ form.number(class_='form-control') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.gender.label(class_='form-label') }}
+                        {{ form.gender(class_='form-select') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.photo.label(class_='form-label') }}
+                        {{ form.photo(class_='form-control') }}
+                    </div>
+                    {{ form.submit(class_='btn btn-orange') }}
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Contestants</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Name</th>
+                                <th>Number</th>
+                                <th>Gender</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for contestant in contestants %}
+                            <tr>
+                                <td>
+                                    <div class="avatar" style="background-image: url('{{ url_for('static', filename=contestant.photo_url) if contestant.photo_url else '' }}')">
+                                        {% if not contestant.photo_url %}{{ contestant.name[:1] }}{% endif %}
+                                    </div>
+                                </td>
+                                <td>{{ contestant.name }}</td>
+                                <td>{{ contestant.number }}</td>
+                                <td><span class="badge bg-light text-maroon border">{{ contestant.gender }}</span></td>
+                                <td>
+                                    <form method="post" action="{{ url_for('bp.admin_delete_contestant', contestant_id=contestant.id) }}">
+                                        {{ form.hidden_tag() }}
+                                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-trash"></i> Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-muted">No contestants added yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

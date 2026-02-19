@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mb-4">
+    <div class="page-title">Admin Dashboard</div>
+    <div class="page-subtitle">Manage your competition system</div>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Categories</h5>
+                <p class="text-muted">Manage competition categories and criteria</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_criteria') }}"><i class="fa-solid fa-layer-group"></i> Manage Categories</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Contestants</h5>
+                <p class="text-muted">Add and manage pageant contestants</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_contestants') }}"><i class="fa-solid fa-users"></i> Manage Contestants</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Judges</h5>
+                <p class="text-muted">Add and manage competition judges</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_judges') }}"><i class="fa-solid fa-user-pen"></i> Manage Judges</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Accounts</h5>
+                <p class="text-muted">Create and manage admin accounts</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_accounts') }}"><i class="fa-solid fa-user-shield"></i> Manage Accounts</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Results</h5>
+                <p class="text-muted">View rankings and final scores</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_results') }}"><i class="fa-solid fa-trophy"></i> View Results</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Scoring</h5>
+                <p class="text-muted">View tabulator scores (read-only)</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_scores') }}"><i class="fa-solid fa-chart-line"></i> View Scores</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Settings</h5>
+                <p class="text-muted">System settings and administration</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_settings') }}"><i class="fa-solid fa-gear"></i> Admin Settings</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>Competition</h5>
+                <p class="text-muted">Create portals and assign tabulators</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_competition') }}"><i class="fa-solid fa-award"></i> Manage Competition</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card dash-card">
+            <div class="card-body text-center">
+                <h5>History</h5>
+                <p class="text-muted">Create history cards for results</p>
+                <a class="btn btn-orange" href="{{ url_for('bp.admin_history') }}"><i class="fa-solid fa-clock-rotate-left"></i> View History</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

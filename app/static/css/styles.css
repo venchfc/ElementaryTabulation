@@ -1,0 +1,317 @@
+:root {
+    --maroon: #8b0000;
+    --maroon-dark: #6d0000;
+    --orange: #f26b1d;
+    --white: #ffffff;
+}
+
+body {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f3f3 100%);
+    color: #2b2b2b;
+    font-family: "Source Sans 3", "Trebuchet MS", sans-serif;
+}
+
+.page-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.nav-maroon {
+    background: var(--maroon);
+}
+
+.navbar-brand {
+    letter-spacing: 0.2px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+}
+
+.navbar .nav-link:hover {
+    color: var(--white);
+}
+
+.text-maroon {
+    color: var(--maroon);
+}
+
+.text-orange {
+    color: var(--orange);
+}
+
+.btn-orange {
+    background: var(--orange);
+    border: none;
+    color: var(--white);
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+}
+
+.btn-orange:hover {
+    background: #e15f15;
+    color: var(--white);
+}
+
+.btn-orange:disabled,
+.btn-orange.disabled {
+    background: #bdbdbd;
+    color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.btn-outline-maroon {
+    border: 1px solid var(--maroon);
+    color: var(--maroon);
+}
+
+.btn-outline-maroon:hover {
+    background: var(--maroon);
+    color: var(--white);
+}
+
+.hero-card {
+    background: linear-gradient(120deg, var(--maroon) 60%, var(--maroon-dark) 100%);
+    border-radius: 18px;
+    padding: 2.5rem 3rem;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.letter-space {
+    letter-spacing: 1.6px;
+}
+
+.hero-title {
+    font-family: "Merriweather", "Georgia", serif;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-cta {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    align-self: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.page-title {
+    color: var(--maroon);
+    font-family: "Merriweather", "Georgia", serif;
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 700;
+}
+
+.page-subtitle {
+    color: #6b6b6b;
+    margin-top: 0.35rem;
+}
+
+.dash-card {
+    border: 1px solid #eee;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.dash-card .card-body {
+    padding: 1.5rem;
+}
+
+.criteria-banner {
+    text-align: center;
+    font-weight: 700;
+    color: var(--maroon);
+    background: #fff3f0;
+    border: 1px solid #f0c3b5;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+}
+
+.criteria-banner.is-active {
+    color: #1b5e20;
+    background: #e9f6ec;
+    border-color: #bfe3c7;
+}
+
+.judge-name {
+    color: var(--maroon);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.modal-hint {
+    color: #6b6b6b;
+    font-size: 0.8rem;
+}
+
+.scroll-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+.contestant-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.contestant-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: var(--maroon);
+}
+
+.contestant-number-sash {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: conic-gradient(from 10deg, #1f5fa2 0deg, #2f78c4 20deg, #1f5fa2 40deg, #2f78c4 60deg, #1f5fa2 80deg, #2f78c4 100deg, #1f5fa2 120deg, #2f78c4 140deg, #1f5fa2 160deg, #2f78c4 180deg, #1f5fa2 200deg, #2f78c4 220deg, #1f5fa2 240deg, #2f78c4 260deg, #1f5fa2 280deg, #2f78c4 300deg, #1f5fa2 320deg, #2f78c4 340deg, #1f5fa2 360deg);
+    color: #111111;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.contestant-number-sash span {
+    position: relative;
+    z-index: 1;
+}
+
+.contestant-number-sash::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    background: #f7f7f7;
+    border: 2px solid #e2e2e2;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.contestant-number-sash::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    width: 44px;
+    height: 44px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2f78c4 0%, #1f5fa2 100%);
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 50% 72%, 15% 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.contestant-card .text-muted {
+    color: #4d0b0b;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 1200px) {
+    .scroll-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .scroll-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .scroll-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .scroll-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.score-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #ffffff;
+}
+
+.status-pending {
+    background: #c0392b;
+}
+
+.status-done {
+    background: #2e7d32;
+}
+
+.contestant-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #f0e3e3;
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--maroon);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f0e3e3;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--maroon);
+}

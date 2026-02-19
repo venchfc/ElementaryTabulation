@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mb-2">
+    <h3 class="text-maroon fw-bold">Judge Scoring</h3>
+    <p class="text-muted">Select a contestant to input a score.</p>
+</div>
+<div class="criteria-banner mb-4{% if criterion %} is-active{% endif %}">
+    Active Criteria: {{ criterion.name if criterion else 'No active criteria' }}
+</div>
+
+<h5 class="text-maroon fw-bold">Female Contestants</h5>
+<div class="scroll-row mb-4">
+    {% for contestant in female %}
+    <div class="contestant-card" data-contestant-id="{{ contestant.id }}" data-contestant-name="{{ contestant.name }}" data-contestant-number="{{ contestant.number }}">
+        <div class="contestant-number-sash"><span>#{{ contestant.number }}</span></div>
+        {% if contestant.id in scored_ids %}
+        <div class="score-status status-done"><i class="fa-solid fa-check"></i></div>
+        {% else %}
+        <div class="score-status status-pending"><i class="fa-solid fa-circle"></i></div>
+        {% endif %}
+        <div class="contestant-photo" style="background-image: url('{{ url_for('static', filename=contestant.photo_url) if contestant.photo_url else '' }}')">
+            {% if not contestant.photo_url %}{{ contestant.name[:1] }}{% endif %}
+        </div>
+        <div class="fw-semibold">{{ contestant.name }}</div>
+        <button class="btn btn-orange btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#scoreModal" {% if contestant.id in scored_ids %}disabled{% endif %}>Score</button>
+    </div>
+    {% else %}
+    <div class="text-muted">No female contestants.</div>
+    {% endfor %}
+</div>
+
+<h5 class="text-maroon fw-bold">Male Contestants</h5>
+<div class="scroll-row">
+    {% for contestant in male %}
+    <div class="contestant-card" data-contestant-id="{{ contestant.id }}" data-contestant-name="{{ contestant.name }}" data-contestant-number="{{ contestant.number }}">
+        <div class="contestant-number-sash"><span>#{{ contestant.number }}</span></div>
+        {% if contestant.id in scored_ids %}
+        <div class="score-status status-done"><i class="fa-solid fa-check"></i></div>
+        {% else %}
+        <div class="score-status status-pending"><i class="fa-solid fa-circle"></i></div>
+        {% endif %}
+        <div class="contestant-photo" style="background-image: url('{{ url_for('static', filename=contestant.photo_url) if contestant.photo_url else '' }}')">
+            {% if not contestant.photo_url %}{{ contestant.name[:1] }}{% endif %}
+        </div>
+        <div class="fw-semibold">{{ contestant.name }}</div>
+        <button class="btn btn-orange btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#scoreModal" {% if contestant.id in scored_ids %}disabled{% endif %}>Score</button>
+    </div>
+    {% else %}
+    <div class="text-muted">No male contestants.</div>
+    {% endfor %}
+</div>
+
+<div class="modal fade" id="scoreModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Score Contestant</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="{{ url_for('bp.judge_score') }}" data-score-form>
+                {{ form.hidden_tag() }}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        Contestant: <strong data-selected-contestant>None</strong>
+                    </div>
+                    <div class="mb-2">Category: <strong>{{ criterion.name if criterion else 'None' }}</strong></div>
+                    <div class="mb-3">
+                        {{ form.value.label(class_='form-label') }}
+                        {{ form.value(class_='form-control', placeholder='Enter score', min='0', max='10', step='0.01', disabled=not criterion, autocomplete='off') }}
+                    </div>
+                    {{ form.contestant_id }}
+                    {{ form.criterion_id }}
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <small class="modal-hint">Click anywhere outside to close</small>
+                    {{ form.submit(class_='btn btn-orange', disabled=not criterion) }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

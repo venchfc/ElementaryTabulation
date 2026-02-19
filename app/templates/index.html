@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-card">
+    <div class="hero-text">
+        <div class="text-uppercase small text-white-50 letter-space">Welcome to</div>
+        <h1 class="hero-title text-white">
+            MSEUF Catanauan Tabulation
+            <span>System</span>
+        </h1>
+        <p class="text-white-50 mb-4">Manage competitions, input scores, and generate official results with confidence.</p>
+        <div class="text-white-50 small">Manuel S. Enverga University Foundation - Catanauan Inc</div>
+    </div>
+    <div class="hero-cta">
+        <h5 class="text-maroon fw-bold">Select Pageant Level</h5>
+        <p class="text-muted">Choose which pageant system you want to open.</p>
+        <a class="btn btn-orange" href="{{ url_for('bp.login') }}"><i class="fa-solid fa-right-to-bracket"></i> Enter Admin or Tabulator</a>
+    </div>
+</div>
+{% endblock %}

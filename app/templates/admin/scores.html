@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+{% macro judge_table(rows, criteria) %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Contestant No.</th>
+                <th>Name</th>
+                <th>Gender</th>
+                {% for criterion in criteria %}
+                <th>{{ criterion.name }} ({{ "%.1f"|format(criterion.weight) }}%)</th>
+                {% endfor %}
+                <th>Total Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.number }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.gender }}</td>
+                {% for value in row.criteria_scores %}
+                <td>
+                    {% if value.raw is none %}
+                    N/A
+                    {% else %}
+                    {{ "%.2f"|format(value.raw) }}
+                    {% endif %}
+                </td>
+                {% endfor %}
+                <td>{{ "%.2f"|format(row.total) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="{{ 4 + (criteria|length) }}" class="text-muted">No scores yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endmacro %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="text-maroon fw-bold mb-3">Judge Score Breakdown</h5>
+        <p class="text-muted">Read-only view of each judge's scores per contestant.</p>
+        {% for item in judge_breakdown %}
+        <div class="mb-4">
+            <h6 class="judge-name mb-2">{{ item.judge.full_name or item.judge.username }}</h6>
+            {% if grouping_enabled %}
+            <div class="mb-3">
+                <div class="fw-semibold mb-2">Primary (Contestants 1-3)</div>
+                <div class="fw-semibold mb-2">Female Division</div>
+                {{ judge_table(item.grouped_rows.primary.female, criteria) }}
+                <div class="fw-semibold mt-3 mb-2">Male Division</div>
+                {{ judge_table(item.grouped_rows.primary.male, criteria) }}
+                {% if item.grouped_rows.primary.other %}
+                <div class="fw-semibold mt-3 mb-2">Other</div>
+                {{ judge_table(item.grouped_rows.primary.other, criteria) }}
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <div class="fw-semibold mb-2">Intermediate (Contestants 4-6)</div>
+                <div class="fw-semibold mb-2">Female Division</div>
+                {{ judge_table(item.grouped_rows.intermediate.female, criteria) }}
+                <div class="fw-semibold mt-3 mb-2">Male Division</div>
+                {{ judge_table(item.grouped_rows.intermediate.male, criteria) }}
+                {% if item.grouped_rows.intermediate.other %}
+                <div class="fw-semibold mt-3 mb-2">Other</div>
+                {{ judge_table(item.grouped_rows.intermediate.other, criteria) }}
+                {% endif %}
+            </div>
+            {% if item.grouped_rows.other.female or item.grouped_rows.other.male or item.grouped_rows.other.other %}
+            <div class="mb-3">
+                <div class="fw-semibold mb-2">Other Contestants</div>
+                <div class="fw-semibold mb-2">Female Division</div>
+                {{ judge_table(item.grouped_rows.other.female, criteria) }}
+                <div class="fw-semibold mt-3 mb-2">Male Division</div>
+                {{ judge_table(item.grouped_rows.other.male, criteria) }}
+                {% if item.grouped_rows.other.other %}
+                <div class="fw-semibold mt-3 mb-2">Other</div>
+                {{ judge_table(item.grouped_rows.other.other, criteria) }}
+                {% endif %}
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="mb-3">
+                <div class="fw-semibold mb-2">Female Division</div>
+                {{ judge_table(item.grouped_rows.female, criteria) }}
+                <div class="fw-semibold mt-3 mb-2">Male Division</div>
+                {{ judge_table(item.grouped_rows.male, criteria) }}
+                {% if item.grouped_rows.other %}
+                <div class="fw-semibold mt-3 mb-2">Other</div>
+                {{ judge_table(item.grouped_rows.other, criteria) }}
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="text-muted">No judge scores yet.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

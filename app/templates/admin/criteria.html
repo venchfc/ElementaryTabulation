@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Add Criteria</h5>
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.name.label(class_='form-label') }}
+                        {{ form.name(class_='form-control') }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.weight.label(class_='form-label') }}
+                        {{ form.weight(class_='form-control') }}
+                    </div>
+                    {{ form.submit(class_='btn btn-orange') }}
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="text-maroon fw-bold">Criteria List</h5>
+                {% set total_weight = criteria | sum(attribute='weight') %}
+                {% set remaining_weight = 100 - total_weight %}
+                <p class="text-muted mb-3">
+                    Total entered: <strong>{{ "%.2f"|format(total_weight) }}%</strong>
+                    | Remaining: <strong>
+                        {% if remaining_weight < 0 %}
+                            0.00%
+                        {% else %}
+                            {{ "%.2f"|format(remaining_weight) }}%
+                        {% endif %}
+                    </strong>
+                </p>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Weight</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for criterion in criteria %}
+                            <tr>
+                                <td>{{ criterion.name }}</td>
+                                <td>{{ criterion.weight }}</td>
+                                <td>
+                                    {% if criterion.is_locked %}
+                                    <span class="badge bg-secondary">Locked</span>
+                                    {% elif criterion.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-light text-maroon border">Idle</span>
+                                    {% endif %}
+                                </td>
+                                <td class="d-flex gap-2">
+                                    <form method="post" action="{{ url_for('bp.admin_activate_criterion', criterion_id=criterion.id) }}">
+                                        {{ form.hidden_tag() }}
+                                        <button class="btn btn-sm btn-outline-success" type="submit">Activate</button>
+                                    </form>
+                                    <form method="post" action="{{ url_for('bp.admin_lock_criterion', criterion_id=criterion.id) }}">
+                                        {{ form.hidden_tag() }}
+                                        <button class="btn btn-sm btn-outline-warning" type="submit">Lock</button>
+                                    </form>
+                                    <form method="post" action="{{ url_for('bp.admin_delete_criterion', criterion_id=criterion.id) }}">
+                                        {{ form.hidden_tag() }}
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-muted">No criteria added yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
